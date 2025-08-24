@@ -9,14 +9,22 @@ import (
 
 type App struct {
 	UserHandler *handlers.UserHandler
+	RestaurantHandler *handlers.RestaurantHandlers
 }
 
 func InitApp(db *gorm.DB) *App {
+	// USER INIT
 	uRepo := repository.NewUserRepo(db)
 	uService := services.NewUserService(uRepo)
 	uHanlder := handlers.NewUserHandler(uService)
 
+	// REATAURANT INIT
+	rRepo := repository.NewRestaurantRepo(db)
+	rService := services.NewrestaurantService(rRepo)
+	rHanlder := handlers.NewRestaurantHandlers(rService)
+
 	return &App{
 		UserHandler:uHanlder,
+		RestaurantHandler: rHanlder,
 	}
 }
