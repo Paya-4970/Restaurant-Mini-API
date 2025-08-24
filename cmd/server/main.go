@@ -18,7 +18,7 @@ func main() {
 	
 	
 	e := gin.Default()
-	router.InitRouter(e, *a)
+	router.InitRouter(e, a)
 
 	log.Fatal(e.Run(":" + cfg.AppPort))
 }

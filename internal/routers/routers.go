@@ -5,7 +5,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func InitRouter(r *gin.Engine, a app.App) {
+func InitRouter(r *gin.Engine, a *app.App) {
 	v1 := r.Group("/v1")
 	{
 		v1.GET("/users", a.UserHandler.List)
