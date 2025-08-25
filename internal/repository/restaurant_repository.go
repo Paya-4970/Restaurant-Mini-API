@@ -31,7 +31,7 @@ func (r *restaurantRepo) FindByID(id uint) (*models.Restaurant, error) {
 
 func (r *restaurantRepo) List() ([]models.Restaurant, error) {
 	var restaurants []models.Restaurant
-	if err := r.db.Find(&restaurants).Error; err != nil {
+	if err := r.db.Preload("Products").Find(&restaurants).Error; err != nil {
 		return nil,err
 	}
 	return restaurants, nil
