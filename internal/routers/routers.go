@@ -16,6 +16,12 @@ func InitRouter(r *gin.Engine, a *app.App) {
 	}
 	v2 := r.Group("/v2")
 	{
+		v2.GET("/restaurants", a.RestaurantHandler.List)
 		v2.GET("/restaurant/:id", a.RestaurantHandler.Get)
+	}
+	v3 := r.Group("/v3")
+	{
+		v3.GET("/products", a.ProductHandlers.List)
+		v3.POST("/product", a.ProductHandlers.Create)
 	}
 }

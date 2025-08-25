@@ -30,3 +30,12 @@ func (r *RestaurantHandlers) Get(c *gin.Context) {
 	}
 	c.JSON(200, user)
 }
+
+func (r *RestaurantHandlers) List(c *gin.Context) {
+	restaurants, err := r.service.ListRestaurant()
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error":err.Error()})
+		return
+	}
+	c.JSON(200, restaurants)
+}

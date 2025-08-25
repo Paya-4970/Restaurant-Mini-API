@@ -10,6 +10,7 @@ import (
 type App struct {
 	UserHandler *handlers.UserHandler
 	RestaurantHandler *handlers.RestaurantHandlers
+	ProductHandlers *handlers.ProductsHandlers
 }
 
 func InitApp(db *gorm.DB) *App {
@@ -23,8 +24,14 @@ func InitApp(db *gorm.DB) *App {
 	rService := services.NewrestaurantService(rRepo)
 	rHanlder := handlers.NewRestaurantHandlers(rService)
 
+	// PRODUCTS INIT
+	pRepo := repository.NewProductRepository(db)
+	pService := services.NewProductService(pRepo)
+	pHandler := handlers.NewProductsHandlers(pService) 
+
 	return &App{
 		UserHandler:uHanlder,
 		RestaurantHandler: rHanlder,
+		ProductHandlers: pHandler,
 	}
 }
