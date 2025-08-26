@@ -59,3 +59,30 @@ func (r *RestaurantHandlers) Update(c *gin.Context) {
 	}
 	c.JSON(200,restaurant)
 }
+
+func (r *RestaurantHandlers) Create(c *gin.Context) {
+	var restaurant models.Restaurant
+	if err := c.ShouldBindJSON(&restaurant); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error":err.Error()})
+		return
+	}
+	if err := r.service.CreateRestaurant(&restaurant); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error":err.Error()})
+		return
+	}
+	c.JSON(http.StatusCreated, restaurant)
+}
+
+func (r *RestaurantHandlers) Delete(c *gin.Context) {
+	id, err := strconv.Atoi(c.Param("id"))
+	if err != nil || id <= 0 {
+		c.JSON(http.StatusBadRequest, gin.H{"error":"invalid id"})
+		return
+	}
+	if err := r.service.DeleteRestaurant(uint(id)); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error":err.Error()})
+		return
+	}
+	c.Status(http.StatusNoContent)
+}
+
